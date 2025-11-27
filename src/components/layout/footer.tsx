@@ -7,7 +7,7 @@ export function Footer() {
             <div className="container mx-auto px-4 flex flex-col items-center gap-6">
                 <div className="flex items-center gap-6">
                     <Link
-                        href="https://github.com/akhilsaxena"
+                        href="https://github.com/aksaxena03"
                         target="_blank"
                         className="text-slate-400 hover:text-white transition-colors"
                     >
@@ -15,7 +15,7 @@ export function Footer() {
                         <span className="sr-only">GitHub</span>
                     </Link>
                     <Link
-                        href="https://linkedin.com/in/akhilsaxena"
+                        href="https://linkedin.com/in/aksaxena03"
                         target="_blank"
                         className="text-slate-400 hover:text-white transition-colors"
                     >
@@ -23,7 +23,7 @@ export function Footer() {
                         <span className="sr-only">LinkedIn</span>
                     </Link>
                     <Link
-                        href="mailto:contact@akhilsaxena.dev"
+                        href="mailto:aksaxena0333@gmail.com"
                         className="text-slate-400 hover:text-white transition-colors"
                     >
                         <Mail className="h-6 w-6" />
