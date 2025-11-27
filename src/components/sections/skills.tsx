@@ -28,10 +28,10 @@ export function Skills() {
                     {categories.map((category, index) => (
                         <motion.div
                             key={category.id}
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={{ opacity: 0, y: 10 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            transition={{ duration: 0.5, delay: index * 0.05, ease: "easeOut" }}
+                            transition={{ type: "spring", stiffness: 100, damping: 20, delay: index * 0.05 }}
                             style={{ willChange: "opacity, transform" }}
                         >
                             <Card className="h-full hover:shadow-lg transition-shadow bg-[#0f172a] border-slate-800">

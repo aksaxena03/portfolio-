@@ -10,9 +10,9 @@ export function Hero() {
         <section className="min-h-screen flex items-center justify-center pt-16 relative overflow-hidden bg-[#020817]">
             <div className="container mx-auto px-4 flex flex-col items-center text-center gap-8 z-10">
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, ease: "easeOut" }}
+                    transition={{ type: "spring", stiffness: 100, damping: 20 }}
                     style={{ willChange: "opacity, transform" }}
                     className="max-w-4xl"
                 >
@@ -25,9 +25,9 @@ export function Hero() {
                 </motion.div>
 
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
+                    transition={{ type: "spring", stiffness: 100, damping: 20, delay: 0.2 }}
                     style={{ willChange: "opacity, transform" }}
                     className="flex flex-col sm:flex-row gap-4"
                 >

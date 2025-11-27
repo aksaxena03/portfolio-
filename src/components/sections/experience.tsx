@@ -17,10 +17,10 @@ export function Experience() {
                     {experience.map((job, index) => (
                         <motion.div
                             key={index}
-                            initial={{ opacity: 0, x: -20 }}
+                            initial={{ opacity: 0, x: -10 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
-                            transition={{ duration: 0.5, delay: index * 0.05, ease: "easeOut" }}
+                            transition={{ type: "spring", stiffness: 100, damping: 20, delay: index * 0.05 }}
                             style={{ willChange: "opacity, transform" }}
                         >
                             <Card className="relative overflow-hidden border-l-4 border-l-blue-500 bg-[#0f172a] border-y-slate-800 border-r-slate-800">

@@ -21,10 +21,10 @@ export function Projects() {
                     {projects.map((project, index) => (
                         <motion.div
                             key={index}
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={{ opacity: 0, y: 10 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            transition={{ duration: 0.5, delay: index * 0.05, ease: "easeOut" }}
+                            transition={{ type: "spring", stiffness: 100, damping: 20, delay: index * 0.05 }}
                             style={{ willChange: "opacity, transform" }}
                         >
                             <Card className="h-full flex flex-col overflow-hidden hover:shadow-xl transition-all duration-300 group bg-[#0f172a] border-slate-800">
