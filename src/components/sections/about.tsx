@@ -15,10 +15,10 @@ export function About() {
                 />
 
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 10 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.5, ease: "easeOut" }}
+                    transition={{ type: "spring", stiffness: 100, damping: 20 }}
                     style={{ willChange: "opacity, transform" }}
                 >
                     <div className="prose dark:prose-invert max-w-none">
@@ -45,15 +45,15 @@ export function About() {
                 </motion.div>
 
                 <motion.div
-                    initial={{ opacity: 0, x: 20 }}
+                    initial={{ opacity: 0, x: 10 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.5, ease: "easeOut" }}
+                    transition={{ type: "spring", stiffness: 100, damping: 20 }}
                     style={{ willChange: "opacity, transform" }}
                     className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8"
                 >
                     {personalInfo.metrics.map((metric, index) => (
-                        <Card key={index} className="text-center border-none shadow-md bg-background/50 backdrop-blur">
+                        <Card key={index} className="text-center border-none shadow-md bg-background/50">
                             <CardContent className="pt-6">
                                 <h3 className="text-4xl font-bold text-primary mb-2">
                                     {metric.value}
