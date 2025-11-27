@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
+import emailjs from "@emailjs/browser";
 import { Send } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Button } from "@/components/ui/button";
@@ -21,13 +22,37 @@ export function Contact() {
         formState: { errors, isSubmitting },
         reset,
     } = useForm<FormData>();
-
     const onSubmit = async (data: FormData) => {
-        // Simulate API call
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-        console.log(data);
-        alert("Message sent successfully!");
-        reset();
+        try {
+            const serviceId = "service_vxs5icr";
+            const templateId = "template_pp1svjr";
+            const publicKey = "egMx_TS4aIZ8mjKrc"
+
+            await emailjs.send(
+                serviceId,
+                templateId,
+                {
+                    name: data.name,
+                    email: data.email,
+                    message: data.message,
+                },
+                publicKey
+            );
+
+            alert("Message sent successfully!");
+            reset();
+        } catch (error: any) {
+            console.error("Error sending email:", error);
+            if (error) {
+                console.error("Error details:", {
+                    message: error.message,
+                    text: error.text,
+                    status: error.status,
+                    stack: error.stack
+                });
+            }
+            alert("Failed to send message. Please try again later.");
+        }
     };
 
     return (
